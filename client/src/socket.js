@@ -4,7 +4,10 @@ const SESSION_KEY = 'marvel_card_show_session';
 
 export const socket = io('/', {
   autoConnect: true,
-  reconnection: true
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 500,
+  reconnectionDelayMax: 3000
 });
 
 export function saveSession(session) {
